@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=./node_modules/envio/evm.schema.json
+name: envio-indexer
+networks:
+- id: 296
+  rpc: https://testnet.hashio.io/api
+  start_block: 26591216
+  contracts:
+  - name: HotelRegistry
+    address:
+    - 0xb0b393989f8496171eb60C2f3cf30F1001599193
+    handler: src/EventHandlers.ts
+    events:
+    - event: HotelRated(uint256 indexed hotelId, address indexed user, uint8 rating, uint256 averageRating, uint256 totalRatings, uint256 timestamp)
+    - event: HotelRegistered(uint256 indexed hotelId, address indexed owner, string name, string location, uint256 pricePerNight, uint256 timestamp, uint8 stars, string[] tags)
+    - event: HotelUpdated(uint256 indexed hotelId, address indexed owner, string name, string location, uint256 pricePerNight, uint256 timestamp, uint8 stars, string[] tags)
+unordered_multichain_mode: true
+preload_handlers: true
